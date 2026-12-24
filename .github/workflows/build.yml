@@ -1,0 +1,30 @@
+name: Build Obfuscated
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install PyArmor
+        run: pip install pyarmor
+
+      - name: Obfuscate
+        run: pyarmor gen -O dist code.py
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: obfuscated-scanner
+          path: dist/
